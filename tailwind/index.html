@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi landing onepage - Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!--! barra de navegación -->
+    <nav class="bg-[#0a1f5c] text-white fixed w-full top-0 z-10 shadow-lg">
+        <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-4">
+            <a href="#inicio" class="font-semibold text-lg tracking-widest uppercase">Mi marca</a>
+
+            <!-- Botón hamburguesa: solo visible en móvil -->
+            <button id="btn-menu" class="md:hidden text-2xl focus:outline-none" aria-label="Abrir menú">
+                &#9776;
+            </button>
+
+            <!-- Menú de escritorio -->
+            <ul class="hidden md:flex gap-8 text-sm tracking-wide">
+                <li><a href="#inicio" class="hover:text-amber-300 transition duration-300">Inicio</a></li>
+                <li><a href="#servicios" class="hover:text-amber-300 transition duration-300">Servicios</a></li>
+                <li><a href="#contacto" class="hover:text-amber-300 transition duration-300">Contacto</a></li>
+            </ul>
+        </div>
+
+        <!-- Menú móvil: oculto por defecto -->
+        <ul id="menu-movil" class="hidden md:hidden flex-col gap-4 px-4 pb-4 text-sm tracking-wide bg-[#0a1f5c]">
+            <li><a href="#inicio" class="block hover:text-amber-300 transition duration-300">Inicio</a></li>
+            <li><a href="#servicios" class="block hover:text-amber-300 transition duration-300">Servicios</a></li>
+            <li><a href="#contacto" class="block hover:text-amber-300 transition duration-300">Contacto</a></li>
+        </ul>
+    </nav>
+
+<!--! portada y sección de servicios -->
+    <!--portada -->
+<header id="inicio" class="bg-[#1e3a8a] text-white text-center pt-32 pb-20">
+    <div class="max-w-3xl mx-auto px-4">
+        <h1 class="text-4xl font-bold">Bienvenido a mi página</h1>
+        <p class="text-lg text-blue-100 mt-4">Aquí va una breve descripción de lo que ofreces</p>
+        <a href="#servicios"
+            class="inline-block bg-white text-[#1e40af] font-semibold px-6 py-3 rounded-lg mt-6 hover:bg-amber-300 transition duration-300">
+            Conoce mas
+        </a>
+    </div>
+</header>>
+
+<!-- servicios -->
+<section id="servicios" class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-10 text-[#0a1f5c]">Servicios</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-white shadow rounded-lg p-6 border-t-4 border-amber-300">
+            <h3 class="text-xl font-semibold text-[#0a1f5c]">Diseño web</h3>
+            <p class="text-gray-600">Creamos páginas web modernas y adaptables a cualquier dispositivo.</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-6 border-t-4 border-amber-300">
+            <h3 class="text-xl font-semibold text-[#0a1f5c]">Desarrollo de apps</h3>
+            <p class="text-gray-600">Desarrollamos aplicaciones a la medida de tu negocio.</p>
+        </div>
+        <div class="bg-white shadow rounded-lg p-6 border-t-4 border-amber-300">
+            <h3 class="text-xl font-semibold text-[#0a1f5c]">Soporte técnico</h3>
+            <p class="text-gray-600">Te ayudamos a mantener tus sistemas funcionando sin problemas.</p>
+        </div>
+    </div>
+</section>
+
+
+<!--! reto #2 -->
+<!-- Contacto -->
+<section id="contacto" class="bg-blue-50 py-16">
+    <div class="max-w-xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-10 text-[#0a1f5c]">Contacto</h2>
+        <form id="form-contacto" class="space-y-5">
+            <div>
+                <label for="nombre" class="block mb-1 font-medium">Nombre</label>
+                <input type="text" id="nombre" placeholder="Tu nombre" required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1e40af] focus:border-transparent invalid:border-red-500">
+            </div>
+            <div>
+                <label for="email" class="block mb-1 font-medium">Email</label>
+                <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1e40af] focus:border-transparent invalid:border-red-500">
+            </div>
+            <div>
+                <label for="mensaje" class="block mb-1 font-medium">Mensaje</label>
+                <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje" required
+                            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1e40af] focus:border-transparent invalid:border-red-500"></textarea>
+            </div>
+            <button type="submit"
+                    class="bg-[#0a1f5c] text-white font-semibold px-6 py-3 rounded-lg hover:bg-amber-300 hover:text-[#0a1f5c] transition duration-300">
+                Enviar
+            </button>
+        </form>
+    </div>
+</section>
+
+
+
+
+<!--! Pie de página -->
+<footer class="bg-[#0a1f5c] text-white text-center py-6">
+    <p>Sitio construido con Tailwind CSS</p>
+</footer>
+
+    <!-- Script de la hamburguesa -->
+    <script>
+        const boton = document.getElementById('btn-menu');
+        const menuMovil = document.getElementById('menu-movil');
+
+        boton.addEventListener('click', () => {
+            menuMovil.classList.toggle('hidden');
+            menuMovil.classList.toggle('flex');
+        });
+
+        // Cierra el menú al elegir una sección
+        menuMovil.querySelectorAll('a').forEach(enlace => {
+            enlace.addEventListener('click', () => {
+                menuMovil.classList.add('hidden');
+                menuMovil.classList.remove('flex');
+            });
+        });
+        document.getElementById('form-contacto').addEventListener('submit', (e) => {
+        e.preventDefault();
+        });
+    </script>
+    
+</body>
+</html>
+
+
+<!-- 
+
+
+1. Cómo se construyen los estilos
+Bootstrap ya trae componentes hechos, como navbar y card. En Tailwind armo todo juntando clases pequeñas.
+
+2. Cómo se personaliza
+En Bootstrap tuve que escribir CSS aparte para cambiar colores. En Tailwind lo cambio en la misma etiqueta.
+
+3. Cómo se maneja lo responsivo y el JavaScript
+Bootstrap usa col-md-4 y ya trae su JavaScript. Tailwind usa md: y no trae JavaScript, así que hice el menú con mi propio script. --> 
